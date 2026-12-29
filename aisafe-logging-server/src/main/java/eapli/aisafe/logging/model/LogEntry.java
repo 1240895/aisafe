@@ -2,6 +2,7 @@ package eapli.aisafe.logging.model;
 
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
+import java.util.Objects;
 
 public class LogEntry {
 
@@ -55,5 +56,22 @@ public class LogEntry {
 
     private static String escapeJson(String s) {
         return s.replace("\\", "\\\\").replace("\"", "\\\"");
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (!(o instanceof LogEntry other)) return false;
+        return clientPort == other.clientPort
+                && Objects.equals(timestamp, other.timestamp)
+                && Objects.equals(username, other.username)
+                && Objects.equals(clientIpAddress, other.clientIpAddress)
+                && Objects.equals(serviceType, other.serviceType)
+                && Objects.equals(eventType, other.eventType);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(timestamp, username, clientIpAddress, clientPort, serviceType, eventType);
     }
 }
