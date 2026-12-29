@@ -15,6 +15,7 @@ jobs:
           java-version: '21'
           distribution: temurin
           cache: maven
+      - run: make -C lprog/src/main/c/flight_tester          
       - run: mvn -B install
       - run: mvn -B install --file aisafe-flight-control/pom.xml
       - run: mvn -B package --file aisafe-logging-server/pom.xml
