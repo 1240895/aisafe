@@ -30,6 +30,7 @@ Requisitos: JDK 21, Maven, GCC e Make. O simulador precisa de Linux ou WSL.
 **Aplicação principal**
 
 ```bash
+make -C lprog/src/main/c/flight_tester
 mvn install
 cd aisafe-flight-control
 mvn install
